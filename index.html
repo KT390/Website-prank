@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Something I Need to Tell You...</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #14142b, #2c2c54);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1e4d;
+}
+
+#timer {
+    font-size: 42px;
+    margin-top: 20px;
+    display: none;
+}
+
+img {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 10px;
+    display: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title">Anchi❣️... I need to tell you something...</h1>
+    <p id="text">Please don't get mad 😅</p>
+
+    <img id="img1" src="chat1.png">
+    <img id="img2" src="chat2.png">
+
+    <button onclick="nextStep()">Continue</button>
+    <div id="timer"></div>
+</div>
+
+<script>
+
+let step = 0;
+let name = "Anchi❣️";
+
+function nextStep() {
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+
+    step++;
+
+    if (step === 1) {
+        title.innerText = name + "...";
+        text.innerText = "So today I went to watch a movie...";
+    } 
+    else if (step === 2) {
+        title.innerText = "And...";
+        text.innerText = "I wasn’t alone...";
+    } 
+    else if (step === 3) {
+        title.innerText = "It was with...";
+        text.innerText = "another girl 💀";
+    } 
+    else if (step === 4) {
+        title.innerText = "I know this looks bad...";
+        text.innerText = "But I even have chats...";
+        document.getElementById("img1").style.display = "block";
+    } 
+    else if (step === 5) {
+        title.innerText = "See...";
+        text.innerText = "This too...";
+        document.getElementById("img2").style.display = "block";
+    } 
+    else if (step === 6) {
+        title.innerText = "Okay wait 😭";
+        text.innerText = "Before you kill me...";
+        document.querySelector("button").style.display = "none";
+        startCountdown();
+    }
+}
+
+function startCountdown() {
+    let timeLeft = 5;
+
+    const timer = document.getElementById("timer");
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+
+    timer.style.display = "block";
+    title.innerText = "Just wait...";
+    text.innerText = "";
+
+    timer.innerText = timeLeft;
+
+    let countdown = setInterval(() => {
+        timeLeft--;
+        timer.innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            reveal();
+        }
+    }, 1000);
+}
+
+function reveal() {
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    const timer = document.getElementById("timer");
+
+    timer.style.display = "none";
+
+    document.getElementById("img1").style.display = "none";
+    document.getElementById("img2").style.display = "none";
+
+    title.innerText = "APRIL FOOLS ❤️";
+    text.innerText = "Anchi❣️ 😭 those chats were fake... I would never do that to you.";
+
+    let btn = document.createElement("button");
+    btn.innerText = "love you babes.. 💕";
+
+    btn.onclick = () => {
+        title.innerText = "Gotcha 😝";
+        text.innerText = "Now smile ❤️";
+        btn.style.display = "none";
+    };
+
+    document.querySelector(".container").appendChild(btn);
+}
+
+</script>
+
+</body>
+</html>
